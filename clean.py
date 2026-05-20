@@ -9,7 +9,7 @@ df = df.dropna()
 
 df = df[df["duration_seconds"]>=0]
 
-df = df[df["event_type"].astype(str).str.strip().str.lower().isin(valid_types)]
+df = df[df["event_type"].astype(str).str.strip().isin(valid_types)]
 
 df['timestamp'] = pd.to_datetime(df["timestamp"], format='mixed').dt.strftime("%Y-%m-%dT%H:%M:%S")
 
