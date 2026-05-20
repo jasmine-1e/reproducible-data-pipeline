@@ -1,13 +1,15 @@
 import os
 import pandas as pd
 
+valid_types = ['click', 'login', 'purchase', 'scroll', 'view']
+
 df = pd.read_csv("data/raw/events.csv")
 
 df = df.dropna()
 
 df = df[df["duration_seconds"]>=0]
 
-df = df[df["event_type"].astype(str).str.strip() != ""]
+df = df[df["event_type"].astype(str).str.strip().str.lower().isin(valid_types)]
 
 df['timestamp'] = pd.to_datetime(df["timestamp"], format='mixed').dt.strftime("%Y-%m-%dT%H:%M:%S")
 
