@@ -7,7 +7,9 @@ df = pd.read_csv("data/raw/events.csv")
 
 df = df.dropna()
 
-df = df[df["duration_seconds"]>=0]
+df['duration_seconds'] = pd.to_numeric(df["duration_seconds"], errors='coerce').astype(int)
+
+df = df[df["duration_seconds"]>0]
 
 df = df[df["event_type"].astype(str).str.strip().isin(valid_types)]
 
